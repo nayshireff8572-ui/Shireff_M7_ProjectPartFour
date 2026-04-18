@@ -1,0 +1,74 @@
+from tkinter import *
+from tkinter import ttk
+
+cart = []
+
+def add_item():
+    item = item_name.get()
+    qty = quantity.get()
+    category = category_var.get()
+
+    if item and qty:
+        cart.append(f"{item} ({category}) x{qty}")
+        update_list()
+        update_total()
+
+def update_list():
+    cart_list.delete(0, END)
+    for i in cart:
+        cart_list.insert(END, i)
+
+def update_total():
+    total_label.config(text=f"Total items: {len(cart)}")
+
+def clear_cart():
+    cart.clear()
+    update_list()
+    update_total()
+
+def new_order():
+    clear_cart()
+
+root = Tk()
+root.title("Nosh & Nibbles")
+
+# Menu
+menu = Menu(root)
+root.config(menu=menu)
+
+file_menu = Menu(menu)
+menu.add_cascade(label="Options", menu=file_menu)
+file_menu.add_command(label="New Order", command=new_order)
+file_menu.add_command(label="Exit", command=root.quit)
+
+# Inputs
+frame = ttk.Frame(root, padding="10")
+frame.grid()
+
+item_name = StringVar()
+quantity = StringVar()
+category_var = StringVar()
+
+ttk.Label(frame, text="Item").grid(row=0, column=0)
+ttk.Entry(frame, textvariable=item_name).grid(row=0, column=1)
+
+ttk.Label(frame, text="Quantity").grid(row=1, column=0)
+ttk.Entry(frame, textvariable=quantity).grid(row=1, column=1)
+
+ttk.Label(frame, text="Category").grid(row=2, column=0)
+ttk.Combobox(frame, textvariable=category_var, values=["Food", "Drink", "Other"]).grid(row=2, column=1)
+
+ttk.Button(frame, text="Add to Cart", command=add_item).grid(row=3, column=1)
+
+# Cart display
+cart_list = Listbox(frame, width=40)
+cart_list.grid(row=4, column=0, columnspan=2)
+
+# Total
+total_label = ttk.Label(frame, text="Total items: 0")
+total_label.grid(row=5, column=0)
+
+# Clear button
+ttk.Button(frame, text="Clear Cart", command=clear_cart).grid(row=5, column=1)
+
+root.mainloop()
